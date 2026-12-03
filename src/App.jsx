@@ -1,0 +1,258 @@
+import { profile, projects } from "./data.js";
+import { useEffect, useMemo, useRef, useState } from "react";
+import foto from "./assets/foto.png";
+
+const container = "mx-auto w-full px-5 lg:px-10";
+const section = "scroll-mt-20 py-16";
+const heading = "mb-6 text-2xl font-bold";
+const link = "font-medium text-indigo-600 hover:underline";
+
+function Kabut() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative z-[1] -my-20 h-40 bg-linear-to-b from-transparent via-white to-transparent blur-xl"
+    />
+  );
+}
+
+const handTags = [
+  { label: "UI/UX", rotate: -10, position: "bottom-[34%] left-6" },
+  { label: "Front End Dev", rotate: 6, position: "bottom-[22%] -left-8" },
+  { label: "Back End Dev", rotate: -4, position: "bottom-[10%] left-10" },
+];
+
+function SkillTags() {
+  return (
+    <ul>
+      {handTags.map((t, i) => (
+        <li
+          key={t.label}
+          className={`tag-loop absolute flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-slate-700 shadow-lg ${t.position}`}
+          style={{ rotate: `${t.rotate}deg`, animationDelay: `${i * 0.4}s` }}
+        >
+          <span className="size-2 rounded-full bg-indigo-500" />
+          {t.label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Gallery({ images, title }) {
+  const shown = images.slice(0, 3);
+
+  return (
+    <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-lg bg-slate-50">
+      <div
+        className={`absolute inset-3 grid gap-2 ${
+          shown.length > 1 ? "grid-cols-3" : "grid-cols-1"
+        } ${shown.length > 2 ? "grid-rows-2" : "grid-rows-1"}`}
+      >
+        {shown.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`Tampilan ${title} ${i + 1}`}
+            className={`size-full min-h-0 min-w-0 rounded-md object-cover object-top shadow ${
+              i === 0 && shown.length > 1 ? "col-span-2" : ""
+            } ${i === 0 && shown.length > 2 ? "row-span-2" : ""}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ project }) {
+  const { title, period, description, tags, demo, repo, images } = project;
+  return (
+    <article className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg">
+      {images?.length > 0 && <Gallery images={images} title={title} />}
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-lg font-semibold">{title}</h3>
+        <span className="shrink-0 text-sm text-slate-500">{period}</span>
+      </div>
+      <p className="text-slate-600">{description}</p>
+      <ul className="flex flex-wrap gap-2">
+        {tags.map((t) => (
+          <li key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">
+            {t}
+          </li>
+        ))}
+      </ul>
+      {(demo || repo) && (
+        <div className="mt-auto flex gap-4 pt-2">
+          {demo && (
+            <a href={demo} target="_blank" rel="noreferrer" className={link}>
+              Demo
+            </a>
+          )}
+          {repo && (
+            <a href={repo} target="_blank" rel="noreferrer" className={link}>
+              Kode
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export default function App() {
+  const fotoRef = useRef(null);
+
+  useEffect(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const onScroll = () => {
+      document.documentElement.style.setProperty("--y", window.scrollY);
+      if (fotoRef.current) {
+        fotoRef.current.style.transform = `translateY(${Math.min(window.scrollY * 0.1, 40)}px)`;
+      }
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const [active, setActive] = useState("All");
+
+  const allTags = useMemo(
+    () => ["All", ...new Set(projects.flatMap((p) => p.tags))],
+    []
+  );
+
+  const visible = useMemo(
+    () =>
+      active === "All"
+        ? projects
+        : projects.filter((p) => p.tags.includes(active)),
+    [active]
+  );
+
+  const { linkedin, github, email } = profile.links;
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+<header className="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+  <div className={`${container} flex flex-wrap items-center justify-between gap-2 py-4`}>
+    <a href="#top" className="font-bold">
+      {profile.name}
+    </a>
+    <nav className="flex items-center gap-5 text-sm text-slate-600">
+      <a href="#projects" className="hover:text-indigo-600">Project</a>
+      <a href="#contact" className="hover:text-indigo-600">Contact</a>
+      <a
+        href="/cv.pdf"
+        download="CV-Celina-Hana.pdf"
+        className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700"
+      >
+        CV
+      </a>
+    </nav>
+  </div>
+</header>
+
+      <main id="top">
+        <section className={`${container} relative isolate grid items-start gap-8 pt-8 pb-24 md:grid-cols-2`}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-96 rounded-full bg-linear-to-bl from-sky-300 to-indigo-400 blur-3xl"
+            style={{
+              translate: "calc(var(--y, 0) * 1px) 0",
+              opacity: "calc(0.7 - var(--y, 0) * 0.0015)",
+            }}
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-16 left-0 -z-10 h-28 w-80 bg-[radial-gradient(var(--color-indigo-400)_2px,transparent_2px)] bg-size-[20px_20px]"
+            style={{
+              translate: "calc(var(--y, 0) * -1px) 0",
+              opacity: "calc(0.6 - var(--y, 0) * 0.0015)",
+            }}
+          />
+
+          <div className="md:pt-24">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-indigo-600">
+              {profile.role}
+            </p>
+            <h1 className="mb-4 text-4xl font-bold sm:text-6xl">
+              Hello, I'm {profile.name.split(" ")[0]}.
+            </h1>
+            <p className="mb-8 max-w-xl text-lg text-slate-600">{profile.tagline}</p>
+            <a
+              href="#projects"
+              className="inline-block rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700"
+            >
+              My project
+            </a>
+          </div>
+
+          <div ref={fotoRef} className="order-first md:order-last md:translate-x-16">            <img
+              src={foto}
+              alt={`Foto ${profile.name}`}
+              className="foto-muncul ml-auto h-96 w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_60%,transparent)] md:h-[400px]"
+            />
+            <SkillTags />
+          </div>
+
+        </section>
+
+        <section id="projects" className={`${container} ${section}`}>
+          <h2 className={heading}>Project</h2>
+          <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter project">
+            {allTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                aria-pressed={active === tag}
+                className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm transition ${
+                  active === tag
+                    ? "border-indigo-600 bg-indigo-600 text-white"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-indigo-600"
+                }`}
+                onClick={() => setActive(tag)}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((p) => (
+              <ProjectCard key={p.title} project={p} />
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className={`${container} ${section}`}>
+          <h2 className={heading}>Contact</h2>
+          <p className="mb-4 text-slate-600">
+              Have a project or opportunity? Come find me.
+          </p>
+          <div className="flex gap-5">
+            {email && <a href={`mailto:${email}`} className={link}>Email</a>}
+            {linkedin && (
+              <a href={linkedin} target="_blank" rel="noreferrer" className={link}>
+                LinkedIn
+              </a>
+            )}
+            {github && (
+              <a href={github} target="_blank" rel="noreferrer" className={link}>
+                GitHub
+              </a>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200 py-6 text-sm text-slate-500">
+        <div className={container}>
+          © {new Date().getFullYear()} {profile.name}
+        </div>
+      </footer>
+    </div>
+  );
+}
