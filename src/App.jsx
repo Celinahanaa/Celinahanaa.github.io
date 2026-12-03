@@ -69,8 +69,8 @@ function ProjectCard({ project }) {
   return (
     <article className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-1 hover:shadow-lg sm:p-5">
       {images?.length > 0 && <Gallery images={images} title={title} />}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h3 className="text-lg font-semibold">{title}</h3>
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="min-w-0 text-lg font-semibold">{title}</h3>
         <span className="shrink-0 text-sm text-slate-500">{period}</span>
       </div>
       <p className="text-slate-600">{description}</p>
@@ -168,7 +168,7 @@ export default function App() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-16 left-0 -z-10 h-28 w-80 max-w-full bg-[radial-gradient(var(--color-indigo-400)_2px,transparent_2px)] bg-size-[20px_20px]"
+            className="pointer-events-none absolute bottom-16 left-0 -z-10 hidden md:block h-28 w-80 max-w-full bg-[radial-gradient(var(--color-indigo-400)_2px,transparent_2px)] bg-size-[20px_20px]"
             style={{
               translate: "calc(var(--y, 0) * -1px) 0",
               opacity: "calc(0.6 - var(--y, 0) * 0.0015)",
