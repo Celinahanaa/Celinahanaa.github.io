@@ -46,7 +46,7 @@ export const projects = [
       "/projects/project3-2.png",
       "/projects/project3-3.png",
     ],
-    period: "2025",
+    period: "2024",
     description:
       "Mahanta is a digital platform collaboratively developed by a team of three, designed to highlight and promote visual arts created by artists from various backgrounds.",
     tags: ["PHP", "MySQL"],
@@ -54,7 +54,7 @@ export const projects = [
     repo: "https://github.com/Celinahanaa/Mahanta.git",
   },
   {
-    title: "Internship – Case Study at PT Telkom Akses",
+    title: "Internship – Case Study PT Telkom Akses",
     images: [
       "/projects/project6-1.png",
       "/projects/project6-2.png",
@@ -68,7 +68,7 @@ export const projects = [
     repo: "",
   },
   {
-    title: "SkinSense AI – Capstone at Coding Camp (6 Members)",
+    title: "SkinSense AI – Dicoding (6 Members)",
     images: [
       "/projects/project4-1.png",
       "/projects/project4-2.png",
@@ -82,7 +82,7 @@ export const projects = [
     repo: "https://github.com/Celinahanaa/SkinSenseAI.git",
   },
   {
-    title: "SIFORA – Capstone Academic Project (3 Members)",
+    title: "SIFORA – Capstone Project (3 Members)",
     images: [
       "/projects/project5-1.png",
       "/projects/project5-2.png",
