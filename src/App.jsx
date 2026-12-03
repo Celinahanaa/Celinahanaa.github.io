@@ -197,7 +197,7 @@ export default function App() {
             <img
               src={foto}
               alt={`Foto ${profile.name}`}
-              className="foto-muncul ml-auto h-80 w-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_60%,transparent)] md:h-[400px]"
+              className="foto-muncul ml-auto h-80 w-full translate-x-8 object-cover object-top [mask-image:linear-gradient(to_bottom,black_60%,transparent)] md:h-[400px] md:translate-x-0"
             />
             <SkillTags />
           </div>
