@@ -41,23 +41,32 @@ function SkillTags() {
 
 function Gallery({ images, title }) {
   const shown = images.slice(0, 3);
+  const tiga = shown.length === 3;
 
   return (
     <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-lg bg-slate-50">
       <div
         className={`absolute inset-3 grid gap-2 ${
-          shown.length > 1 ? "grid-cols-3" : "grid-cols-1"
-        } ${shown.length > 2 ? "grid-rows-2" : "grid-rows-1"}`}
+          tiga
+            ? "grid-cols-2 grid-rows-[2fr_1fr] sm:grid-cols-3 sm:grid-rows-2"
+            : shown.length === 2
+              ? "grid-cols-2 grid-rows-1 sm:grid-cols-3"
+              : "grid-cols-1 grid-rows-1"
+        }`}
       >
         {shown.map((src, i) => (
-          <img
+          <div
             key={src}
-            src={src}
-            alt={`Tampilan ${title} ${i + 1}`}
-            className={`size-full min-h-0 min-w-0 rounded-md object-cover object-top shadow ${
-              i === 0 && shown.length > 1 ? "col-span-2" : ""
-            } ${i === 0 && shown.length > 2 ? "row-span-2" : ""}`}
-          />
+            className={`relative min-h-0 min-w-0 overflow-hidden rounded-md shadow ${
+              i === 0 && tiga ? "col-span-2 sm:row-span-2" : ""
+            } ${i === 0 && shown.length === 2 ? "sm:col-span-2" : ""}`}
+          >
+            <img
+              src={src}
+              alt={`Tampilan ${title} ${i + 1}`}
+              className="absolute inset-0 size-full object-cover object-top"
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -163,10 +172,10 @@ export default function App() {
         <section className={`${container} relative isolate grid items-start gap-8 pt-8 pb-12 md:grid-cols-2 md:pb-24`}>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-96 rounded-full bg-linear-to-bl/srgb from-sky-300 to-indigo-400 blur-3xl"
+            className="pointer-events-none absolute -top-8 right-0 -z-10 h-[30rem] w-full bg-[radial-gradient(100%_90%_at_100%_0%,rgb(165_180_252/0.65),rgb(186_230_253/0.38)_40%,transparent_75%)] md:h-[36rem]"
             style={{
               translate: "calc(var(--y, 0) * 1px) 0",
-              opacity: "calc(0.7 - var(--y, 0) * 0.0015)",
+              opacity: "calc(1 - var(--y, 0) * 0.002)",
             }}
           />
 
@@ -201,7 +210,7 @@ export default function App() {
         <section id="projects" className={`${container} ${section}`}>
           <h2 className={heading}>Project</h2>
           <div
-            className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 lg:mx-0 lg:flex-wrap lg:px-0"
+            className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-wrap lg:px-0"
             role="group"
             aria-label="Filter project"
           >
