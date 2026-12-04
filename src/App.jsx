@@ -107,6 +107,10 @@ export default function App() {
 
     const onScroll = () => {
       document.documentElement.style.setProperty("--y", window.scrollY);
+      const sisa =
+        document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+      const p = Math.min(Math.max(1 - sisa / 400, 0), 1);
+      document.documentElement.style.setProperty("--p", p);
       if (fotoRef.current) {
         fotoRef.current.style.transform = `translateY(${Math.min(window.scrollY * 0.1, 40)}px)`;
       }
@@ -163,15 +167,6 @@ export default function App() {
             style={{
               translate: "calc(var(--y, 0) * 1px) 0",
               opacity: "calc(0.7 - var(--y, 0) * 0.0015)",
-            }}
-          />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-16 left-0 -z-10 hidden md:block h-28 w-80 max-w-full bg-[radial-gradient(var(--color-indigo-400)_2px,transparent_2px)] bg-size-[20px_20px]"
-            style={{
-              translate: "calc(var(--y, 0) * -1px) 0",
-              opacity: "calc(0.6 - var(--y, 0) * 0.0015)",
             }}
           />
 
@@ -233,7 +228,15 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" className={`${container} ${section}`}>
+          <section id="contact" className={`${container} ${section} relative isolate`}>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 right-0 -z-10 hidden h-48 w-96 -translate-y-1/2 bg-[radial-gradient(var(--color-indigo-300)_1.5px,transparent_1.5px)] bg-size-[18px_18px] [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)] md:block"
+              style={{
+                transform: "translateX(calc((1 - var(--p, 1)) * 100%))",
+                opacity: "var(--p, 1)",
+              }}
+            />
           <h2 className={heading}>Contact</h2>
           <p className="mb-4 text-slate-600">
             Have a project or opportunity? Come find me.

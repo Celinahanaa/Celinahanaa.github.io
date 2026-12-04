@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Celina Hana Syahfudin",
+  name: "Celina Hana S",
   role: "Full Stack Developer · UI/UX Designer",
   tagline:
   "Information Systems student with Full Stack Developer and UI/UX experience, turning ideas into easy to use digital products.",
