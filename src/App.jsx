@@ -18,8 +18,8 @@ function Kabut() {
 
 const handTags = [
   { label: "UI/UX", rotate: -10, position: "bottom-[34%] left-2 md:left-6" },
-  { label: "Front End Dev", rotate: 6, position: "bottom-[22%] left-0 md:-left-8" },
-  { label: "Back End Dev", rotate: -4, position: "bottom-[10%] left-4 md:left-10" },
+  { label: "Full Stack Dev", rotate: 6, position: "bottom-[22%] left-0 md:-left-8" },
+  { label: "AI Engineer", rotate: -4, position: "bottom-[10%] left-4 md:left-10" },
 ];
 
 function SkillTags() {
@@ -36,6 +36,59 @@ function SkillTags() {
         </li>
       ))}
     </ul>
+  );
+}
+
+const abilities = [
+  { icon: "UI", title: "UI/UX Design", desc: "Designing clean and easy-to-use interfaces." },
+  { icon: "FS", title: "Full Stack Development", desc: "Building web apps with React, Laravel, Node.js, MySQL, and PostgreSQL." },
+  { icon: "AI", title: "AI Engineer", desc: "Currently learning AI, with experience integrating an AI service." },
+];
+
+function Abilities() {
+  const stats = [
+    { value: projects.length, label: "Projects" },
+    { value: new Set(projects.flatMap((p) => p.tags)).size, label: "Tools & Tech" },
+  ];
+
+  return (
+    <section id="abilities" className={`${container} ${section}`}>
+      <dl className="mb-12 flex flex-wrap justify-around gap-6 border-y border-slate-200 py-6">
+        {stats.map((s) => (
+          <div key={s.label} className="flex items-center gap-3">
+            <dd className="text-3xl font-bold">{s.value}</dd>
+            <dt className="text-sm uppercase tracking-widest text-indigo-600">{s.label}</dt>
+          </div>
+        ))}
+      </dl>
+
+      <div className="grid items-center gap-8 md:grid-cols-2">
+        <div>
+          <h2 className="mb-4 text-3xl font-bold sm:text-4xl">
+            The Abilities I Have and the Tools I Use
+          </h2>
+          <p className="max-w-md text-slate-600">
+            Skills I use to build web applications and what I'm exploring next.          </p>
+        </div>
+
+        <ul className="space-y-3">
+          {abilities.map((a) => (
+            <li
+              key={a.title}
+              className="flex items-center gap-4 rounded-xl border border-transparent p-4 transition hover:border-slate-200 hover:bg-white hover:shadow-lg"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-600">
+                {a.icon}
+              </span>
+              <div>
+                <h3 className="font-semibold">{a.title}</h3>
+                <p className="text-sm text-slate-600">{a.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -63,7 +116,7 @@ function Gallery({ images, title }) {
           >
             <img
               src={src}
-              alt={`Tampilan ${title} ${i + 1}`}
+              alt={`Screenshot ${title} ${i + 1}`}
               className="absolute inset-0 size-full object-cover object-top"
             />
           </div>
@@ -99,7 +152,7 @@ function ProjectCard({ project }) {
           )}
           {repo && (
             <a href={repo} target="_blank" rel="noreferrer" className={link}>
-              Kode
+              Code
             </a>
           )}
         </div>
@@ -155,7 +208,7 @@ export default function App() {
             {profile.name}
           </a>
           <nav className="flex items-center gap-3 text-sm text-slate-600 sm:gap-5">
-            <a href="#projects" className="hover:text-indigo-600">Project</a>
+            <a href="#projects" className="hover:text-indigo-600">Projects</a>
             <a href="#contact" className="hover:text-indigo-600">Contact</a>
             <a
               href={`${import.meta.env.BASE_URL}cv.pdf`}
@@ -193,26 +246,28 @@ export default function App() {
               href="#projects"
               className="inline-block rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white hover:bg-indigo-700"
             >
-              My project
+              My Projects
             </a>
           </div>
 
           <div ref={fotoRef} className="relative order-first md:order-last md:translate-x-16">
             <img
               src={foto}
-              alt={`Foto ${profile.name}`}
+              alt={`Photo of ${profile.name}`}
               className="foto-muncul ml-auto h-80 w-full translate-x-8 object-cover object-top [mask-image:linear-gradient(to_bottom,black_60%,transparent)] md:h-[400px] md:translate-x-0"
             />
             <SkillTags />
           </div>
         </section>
 
+        <Abilities />
+
         <section id="projects" className={`${container} ${section}`}>
-          <h2 className={heading}>Project</h2>
+          <h2 className={heading}>Projects</h2>
           <div
             className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:flex-wrap lg:px-0"
             role="group"
-            aria-label="Filter project"
+            aria-label="Filter projects"
           >
             {allTags.map((tag) => (
               <button

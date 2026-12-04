@@ -1,8 +1,8 @@
 export const profile = {
   name: "Celina Hana S",
-  role: "Full Stack Developer · UI/UX Designer",
+  role: "Full Stack Developer · UI/UX Designer · AI Engineer",
   tagline:
-  "Information Systems student with Full Stack Developer and UI/UX experience, turning ideas into easy to use digital products.",
+  "Information Systems student with experience in full stack development and UI/UX design, with a growing interest in AI, turning ideas into easy-to-use digital products.",
   links: {
     linkedin: "https://www.linkedin.com/in/celinahanaa/",
     github: "https://github.com/Celinahanaa",
@@ -12,7 +12,7 @@ export const profile = {
 
 export const projects = [
   {
-    title: "SkinSense AI – Capstone Coding Camp (6 Members)",
+    title: "SkinSense AI – Coding Camp Capstone (6 Members)",
     images: [
       "/projects/project4-1.png",
       "/projects/project4-2.png",
@@ -20,8 +20,8 @@ export const projects = [
     ],
     period: "2026",
     description:
-      "SkinSense AI is an AI-powered web application that detects facial skin conditions and provides personalized skincare ingredient recommendations. As a Full Stack Developer, I contributed to both the front-end and back-end development of the application.",
-    tags: ["React", "NodeJS", "PostgreSQL"],
+      "SkinSense AI is an AI-powered web application that detects facial skin conditions and provides personalized skincare ingredient recommendations. The app connects to a FastAPI-based AI service. As a Full Stack Developer, I contributed to both the front-end and back-end development of the application.",
+    tags: ["React", "Node.js", "PostgreSQL", "Tailwind"],
     demo: "https://skin-sense-ai-mu.vercel.app/",
     repo: "https://github.com/Celinahanaa/SkinSenseAI.git",
   },
@@ -35,8 +35,22 @@ export const projects = [
     period: "2026",
     description:
       "SIFORA is a web-based inventory and point-of-sale (POS) system that helps small businesses manage stock, record sales, and monitor product expiry in one place. As a Full Stack Developer, I contributed to both the front-end and back-end development of the system.",
-    tags: ["Laravel", "MySQL"],
+    tags: ["Laravel", "MySQL", "Bootstrap"],
     demo: "https://sifora.infinityfreeapp.com/",
+    repo: "",
+  },
+  {
+    title: "KomarbiTour – Tour Package Booking System",
+    images: [
+      "/projects/project7-1.png",
+      "/projects/project7-2.png",
+      "/projects/project7-3.png",
+    ],
+    period: "2026",
+    description:
+      "KomarbiTour is a paid client project: a web-based tour booking system featuring package search, order management, payment verification, and an admin dashboard. As a Full Stack Developer, I built both the front-end and back-end of the system.",
+    tags: ["Laravel", "MySQL", "Bootstrap"],
+    demo: "",
     repo: "",
   },
   {
@@ -54,7 +68,7 @@ export const projects = [
     repo: "",
   },
   {
-    title: "Mahanta - Team Project (3 Members)",
+    title: "Mahanta – Team Project (3 Members)",
     images: [
       "/projects/project3-1.png",
       "/projects/project3-2.png",
@@ -62,7 +76,7 @@ export const projects = [
     ],
     period: "2024",
     description:
-      "Mahanta is a digital platform collaboratively developed by a team of three, designed to highlight and promote visual arts created by artists from various backgrounds.",
+      "Mahanta is a digital platform collaboratively developed by a team of three, designed to highlight and promote visual arts created by artists from various backgrounds. As a Full Stack Developer, I contributed to both the front-end and back-end development of the application.",
     tags: ["PHP", "MySQL"],
     demo: "",
     repo: "https://github.com/Celinahanaa/Mahanta.git",
@@ -76,7 +90,7 @@ export const projects = [
     ],
     period: "2024",
     description:
-      "Developed a village-level information system to facilitate public complaint reporting and management. This project was made at Microsoft Access.",
+      "Developed a village-level information system to facilitate public complaint reporting and management. This project was built with Microsoft Access.",
     tags: ["Microsoft Access", "Canva"],
     demo: "",
     repo: "",
@@ -90,7 +104,7 @@ export const projects = [
     ],
     period: "2024",
     description:
-      "Developed an academic information system project designed to support efficient financial record-keeping, including features such as adding income and expense data.",
+      "Developed an academic information system project designed to support efficient financial record-keeping, including features such as adding income and expense data. As a Full Stack Developer, I built both the front-end and back-end of the system.",
     tags: ["PHP", "MySQL"],
     demo: "",
     repo: "https://github.com/Celinahanaa/Kaliku.git",
