@@ -159,11 +159,11 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top">
+      <main id="top" className="overflow-hidden">
         <section className={`${container} relative isolate grid items-start gap-8 pt-8 pb-12 md:grid-cols-2 md:pb-24`}>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-96 rounded-full bg-linear-to-bl from-sky-300 to-indigo-400 blur-3xl"
+            className="pointer-events-none absolute -top-40 -right-40 -z-10 size-96 rounded-full bg-linear-to-bl/srgb from-sky-300 to-indigo-400 blur-3xl"
             style={{
               translate: "calc(var(--y, 0) * 1px) 0",
               opacity: "calc(0.7 - var(--y, 0) * 0.0015)",
